@@ -58,7 +58,16 @@ gh attestation verify oci://ghcr.io/randomcontainers/imagemagick-ghostscript:lat
   --repo randomcontainers/imagemagick-ghostscript --signer-repo randomcontainers/ci
 ```
 
-Images from `ghcr.io/randomcontainers/imagemagick` are built in [randomcontainers/imagemagick](https://github.com/randomcontainers/imagemagick), so verify them with `--repo randomcontainers/imagemagick --signer-repo randomcontainers/ci`.
+Each image also has a keyless cosign signature from the same workflow, for admission controllers that check cosign signatures:
+
+```sh
+cosign verify ghcr.io/randomcontainers/imagemagick-ghostscript:latest \
+  --certificate-identity https://github.com/randomcontainers/ci/.github/workflows/build.yml@refs/tags/v1 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-github-workflow-repository randomcontainers/imagemagick-ghostscript
+```
+
+Images from `ghcr.io/randomcontainers/imagemagick` are built in [randomcontainers/imagemagick](https://github.com/randomcontainers/imagemagick), so name that repository in `--repo` and `--certificate-github-workflow-repository`.
 
 ## Updates
 
